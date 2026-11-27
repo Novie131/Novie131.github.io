@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import projects from '../content/projects.json'
@@ -14,6 +15,15 @@ export default function Portfolio() {
   const active = filters.includes(params.get('filter')) ? params.get('filter') : 'All'
   const setActive = key => setParams(key === 'All' ? {} : { filter: key }, { replace: true })
 
+  /* 換篩選後平滑捲到專案區塊頂端，手感與履歷頁的錨點導覽一致。
+     要等列表重新渲染完（高度確定）再捲，否則目標位置會被版面變動打斷；首次進頁不捲 */
+  const sectionRef = useRef(null)
+  const firstRender = useRef(true)
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return }
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [active])
+
   const visible = active === 'All'
     ? items
     : items.filter(p => p.category.includes(active))
@@ -26,7 +36,7 @@ export default function Portfolio() {
         <p className="page-desc">{t('port.desc')}</p>
       </header>
 
-      <section className="resume-section">
+      <section className="resume-section" ref={sectionRef}>
         <h2 className="section-title">
           {t('port.section')}
           <span className="resume-count">{visible.length} {t('port.count')}</span>
@@ -45,7 +55,7 @@ export default function Portfolio() {
           ))}
         </nav>
 
-        <div className="exp-list project-list">
+        <div className="exp-list project-list" key={active}>
           {visible.map(project => (
             <article
               key={project.id}

@@ -2,6 +2,14 @@
 
 .filter-bar { margin: 0 0 1.25rem; }
 
+/* 平滑捲動停靠時避開固定導覽列 */
+.portfolio .resume-section { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+
+/* 換篩選時列表淡入（key 變了會重新 mount）；減少動態效果時不播 */
+@media (prefers-reduced-motion: no-preference) {
+  .project-list { animation: pageEnter 0.35s ease-out both; }
+}
+
 button.toc-chip {
   font-family: inherit;
   background: transparent;
