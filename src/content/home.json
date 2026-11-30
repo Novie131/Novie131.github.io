@@ -92,6 +92,22 @@
       "color": "purple"
     },
     {
+      "label": "vLLM",
+      "color": "purple"
+    },
+    {
+      "label": "Open WebUI",
+      "color": "purple"
+    },
+    {
+      "label": "Hugging Face",
+      "color": "purple"
+    },
+    {
+      "label": "Llama Guard",
+      "color": "purple"
+    },
+    {
       "label": "RAG",
       "color": "purple"
     },
