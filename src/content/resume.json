@@ -39,7 +39,7 @@
     {
       "id": "enterprise-agent-auth",
       "org": {
-        "zh": "上市資服公司",
+        "zh": "上市資服公司－精誠資訊",
         "en": "A listed IT services company"
       },
       "short": "Enterprise Agentic RAG",
@@ -82,7 +82,7 @@
     {
       "id": "enterprise-agent-guardrails",
       "org": {
-        "zh": "上市資服公司",
+        "zh": "上市資服公司－精誠資訊",
         "en": "A listed IT services company"
       },
       "short": "Enterprise Agentic RAG",
@@ -121,7 +121,7 @@
     {
       "id": "multi-agent-platform",
       "org": {
-        "zh": "上市電子科技大廠",
+        "zh": "上市電子科技大廠－仁寶電腦",
         "en": "A listed electronics manufacturer"
       },
       "short": "Multi-Agent Platform",
@@ -166,7 +166,7 @@
     {
       "id": "work-instruction-generator",
       "org": {
-        "zh": "上市電子科技大廠",
+        "zh": "上市電子科技大廠－仁寶電腦",
         "en": "A listed electronics manufacturer"
       },
       "short": "Work-Instruction Generator",
@@ -245,7 +245,7 @@
     {
       "id": "audience-analytics",
       "org": {
-        "zh": "科技與產業研發法人機構",
+        "zh": "科技與產業研發法人機構－工研院",
         "en": "An industrial technology research institute"
       },
       "short": "Audience Analytics",
@@ -287,7 +287,7 @@
     {
       "id": "media-analytics",
       "org": {
-        "zh": "科技與產業研發法人機構",
+        "zh": "科技與產業研發法人機構－工研院",
         "en": "An industrial technology research institute"
       },
       "short": "Media Analytics",
