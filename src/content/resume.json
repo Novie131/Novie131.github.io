@@ -12,8 +12,8 @@
       },
       "period": "2025/09 – 2027/06",
       "note": {
-        "zh": "論文：設計基於 Kubernetes Security Sidecar 之企業雲端 AI Agent 零信任 Guardrails 防護架構。以研究獎助生身分參與盧永豐副教授的研究計畫，建置 Kubernetes 測試環境。",
-        "en": "Thesis: Design of a Zero Trust Guardrails Protection Architecture for Enterprise Cloud AI Agents Based on Kubernetes Security Sidecars. Research assistant on Assoc. Prof. Lu's project, building the Kubernetes testbed."
+        "zh": "論文：設計基於 Kubernetes Security Sidecar 之企業雲端 AI Agent 零信任 Guardrails 防護架構，讓多 Agent 系統的權限跟著任務走，並由平台強制執行，不靠模型自己判斷。以研究獎助生身分參與盧永豐副教授的研究計畫，建置 Kubernetes 測試環境。",
+        "en": "Thesis: Design of a Zero Trust Guardrails Protection Architecture for Enterprise Cloud AI Agents Based on Kubernetes Security Sidecars. Permissions in a multi-agent system follow the task and are enforced by the platform, not left to the model's judgment. Research assistant on Assoc. Prof. Lu's project, building the Kubernetes testbed."
       },
       "color": "cyan"
     },
@@ -48,23 +48,25 @@
         "en": "Enterprise Agentic RAG Platform — MCP Authentication"
       },
       "roles": {
-        "zh": "子專案負責人 · 身分驗證架構設計與後端開發",
-        "en": "Sub-project lead · Auth architecture & backend"
+        "zh": "子專案負責人（帶領 3 人以上）· 身分驗證架構設計與後端開發",
+        "en": "Sub-project lead (team of 3+) · Auth architecture & backend"
       },
       "summary": {
-        "zh": "平台對外呼叫 MCP 工具的路徑原本沒有身分驗證，這個子專案為它加上驗證。",
-        "en": "The platform's outbound MCP tool calls had no authentication; this sub-project added it."
+        "zh": "原本每個 Agent 各自處理權限，平台對外呼叫 MCP 工具的路徑也沒有身分驗證。這個子專案建立統一的 MCP Gateway，讓新工具只需接入一次、權限集中管理。",
+        "en": "Each agent used to handle permissions on its own, and outbound MCP tool calls had no authentication. This sub-project built a single MCP gateway, so a new tool is connected once and permissions are managed in one place."
       },
       "highlights": {
         "zh": [
           "設計以 Microsoft Entra ID 為基礎的 OAuth 2.0 身分驗證，Access Token 以 Redis 快取",
           "以 OpenResty 建置 MCP 閘道，逐次驗證請求",
-          "限制 Token 的傳送範圍，讓驗證與工具執行分離"
+          "限制 Token 的傳送範圍，讓驗證與工具執行分離",
+          "以「角色對應工具」集中設定權限，沿用企業既有的身分驗證"
         ],
         "en": [
           "Designed OAuth 2.0 authentication on Microsoft Entra ID, with access tokens cached in Redis",
           "Built an OpenResty MCP gateway that verifies every request",
-          "Limited where tokens can be sent, separating authentication from tool execution"
+          "Limited where tokens can be sent, separating authentication from tool execution",
+          "Role-to-tool mapping for central permission control, reusing the company's existing identity system"
         ]
       },
       "tech": [
@@ -91,23 +93,23 @@
         "en": "Enterprise Agentic RAG Platform — AI Guardrails"
       },
       "roles": {
-        "zh": "子專案負責人 · 內容防護模組開發",
-        "en": "Sub-project lead · Content-safety module"
+        "zh": "子專案負責人（帶領 3 人以上）· 內容防護模組開發",
+        "en": "Sub-project lead (team of 3+) · Content-safety module"
       },
       "summary": {
-        "zh": "身分驗證把關「誰能呼叫」，這個子專案以 AI Guardrails 把關「內容能不能通過」，建立多層護欄、共用同一套防護模組。",
-        "en": "Auth decides who may call; this sub-project decides what content may pass, with multiple AI Guardrails layers sharing one module."
+        "zh": "Gateway 管「誰能呼叫哪些工具」，這個子專案以 AI Guardrails 管輸入與輸出的內容，防止被操弄與個資外洩，多層護欄共用同一套防護模組。",
+        "en": "The gateway decides who may call which tools; this sub-project uses AI Guardrails to check what goes in and out, guarding against manipulation and data leaks, with multiple layers sharing one module."
       },
       "highlights": {
         "zh": [
-          "攔截 Prompt Injection（要求忽略規則、洩漏內部設定）",
-          "攔截高風險請求",
-          "自動遮罩個資"
+          "輸入端：攔截 Prompt Injection（要求忽略規則、洩漏內部設定）",
+          "輸入端：攔截高風險請求",
+          "輸出端：自動遮罩個資並做內容分類"
         ],
         "en": [
-          "Blocks prompt injection (ignore-the-rules, leak-the-config attempts)",
-          "Blocks high-risk requests",
-          "Auto-masks personal data"
+          "Input: blocks prompt injection (ignore-the-rules, leak-the-config attempts)",
+          "Input: blocks high-risk requests",
+          "Output: auto-masks personal data and classifies content"
         ]
       },
       "tech": [
@@ -130,23 +132,25 @@
         "en": "Multi-Agent Collaboration Platform (shown at COMPUTEX 2025)"
       },
       "roles": {
-        "zh": "開發者 · 前端與 AI Agent 後端開發",
-        "en": "Developer · Frontend & agent backend"
+        "zh": "開發者 · 前端、Agent 後端與多代理流程設計",
+        "en": "Developer · Frontend, agent backend & multi-agent flow design"
       },
       "summary": {
-        "zh": "以 LangGraph Supervisor 判斷意圖，把請求分派給多種任務型 Agent；各 Agent 以 FastAPI 微服務部署，地端與雲端模型混用。系統於 COMPUTEX 2025 展出並獲感謝狀。",
-        "en": "A LangGraph supervisor routes requests to specialized agents, each a FastAPI microservice mixing local and cloud models. Shown at COMPUTEX 2025; received a certificate of appreciation."
+        "zh": "企業內部系統太多，使用者不知道該找哪一個。以 LangGraph Supervisor 判斷意圖，把請求分派給多種任務型 Agent（含 MCP Agent），使用者也能直接指定；各 Agent 以 FastAPI 微服務容器化部署，地端與雲端模型並用。系統於 COMPUTEX 2025 展出並獲感謝狀。",
+        "en": "Too many internal systems left users unsure where to ask. A LangGraph supervisor detects intent and routes requests to specialized agents (including an MCP agent), or users pick one directly; each agent is a containerized FastAPI microservice mixing local and cloud models. Shown at COMPUTEX 2025; received a certificate of appreciation."
       },
       "highlights": {
         "zh": [
           "製作 Gradio 前端（中英雙語、管理者與使用者介面）",
           "以 LangGraph 建構 Agent 流程、FastAPI 提供服務，串接 Ollama 地端模型",
-          "調整 Supervisor 與各 Agent 的提示詞，提升意圖路由與回答品質"
+          "調整 Supervisor 與各 Agent 的提示詞，提升意圖路由與回答品質",
+          "Supervisor 不確定時回傳 None，退回預設 Agent，避免分派錯誤"
         ],
         "en": [
           "Built the Gradio frontend (zh/en, admin and user views)",
           "Built agent flows in LangGraph served via FastAPI, wired to local Ollama models",
-          "Tuned supervisor and agent prompts to improve routing and answer quality"
+          "Tuned supervisor and agent prompts to improve routing and answer quality",
+          "When unsure, the supervisor returns None and falls back to a default agent instead of misrouting"
         ]
       },
       "tech": [
@@ -175,21 +179,23 @@
         "en": "MI/SOP Automated Work-Instruction Generator"
       },
       "roles": {
-        "zh": "桌面端與後端 API 開發",
-        "en": "Desktop & backend API developer"
+        "zh": "桌面端、後端 API 與文件解析流程開發",
+        "en": "Desktop, backend API & document-parsing pipeline developer"
       },
       "summary": {
-        "zh": "以 Azure OpenAI 視覺模型把設計文件轉成產線作業指導書草稿，於編輯畫面調整後以 Excel 模板匯出。",
-        "en": "Azure OpenAI vision turns design documents into draft production-line work instructions, refined in an editor and exported through Excel templates."
+        "zh": "工程師原本要逐頁手動製作作業指導書。系統以 Azure OpenAI 視覺模型解析設計文件並翻譯，人工確認後以 Excel 模板批次匯出。",
+        "en": "Engineers used to build work instructions page by page. The system parses and translates design documents with Azure OpenAI vision, then exports them in batches through Excel templates after human review."
       },
       "highlights": {
         "zh": [
           "參與 C# WinForms 桌面端與 Python FastAPI 後端 API 開發",
+          "串接文件解析與翻譯，並實作圖片與步驟的自動配對",
           "實作作業指導書的圖片編輯器（裁切、圖層、色塊與文字框）",
           "Excel 模板產生與匯出，並撰寫系統流程圖與部署說明書"
         ],
         "en": [
           "Worked on the C# WinForms client and Python FastAPI backend APIs",
+          "Wired up document parsing and translation, and built automatic image-to-step matching",
           "Built the image editor for work instructions (crop, layers, shapes, text boxes)",
           "Excel template generation and export; wrote the flow diagrams and deployment guide"
         ]
@@ -216,20 +222,22 @@
         "en": "Zero-Trust AI Agent Sandbox"
       },
       "roles": {
-        "zh": "專案負責人 · 驗證整合與 Demo 系統開發",
-        "en": "Project lead · Auth integration & demo system"
+        "zh": "專案負責人（帶領 3 人以上）· 驗證整合與 Demo 系統開發",
+        "en": "Project lead (team of 3+) · Auth integration & demo system"
       },
       "summary": {
-        "zh": "為 AI Agent 建立零信任的安全執行環境，讓 Agent 在 WSL2 沙盒中執行並通過身分驗證。",
-        "en": "A zero-trust runtime for AI agents: agents run inside a WSL2 sandbox and must pass identity verification."
+        "zh": "Agent 一旦被誘導，就可能碰到密鑰或內網。這個平台讓 Agent 在隔離的 WSL2 沙盒中執行，以零信任方式驗證 MCP 身分，並可一鍵部署。",
+        "en": "A manipulated agent could reach secrets or the internal network. This platform runs agents in an isolated WSL2 sandbox, verifies MCP identity the zero-trust way, and deploys in one click."
       },
       "highlights": {
         "zh": [
           "在沙盒化的 Agent 執行環境中，整合 MCP OAuth 與外部身分驗證流程",
+          "密鑰不放進沙盒；驗證檢查新鮮度並使用單次憑證，防止重放",
           "建置端到端展示系統，呈現 Agent 在沙盒內完成身分驗證的完整流程"
         ],
         "en": [
           "Integrated MCP OAuth with an external identity verification flow on the sandboxed agent runtime",
+          "Secrets never enter the sandbox; verification checks freshness and uses one-time credentials to prevent replay",
           "Built the end-to-end demo showing an agent completing identity verification inside the sandbox"
         ]
       },
@@ -258,8 +266,8 @@
         "en": "Backend & data engineering"
       },
       "summary": {
-        "zh": "查詢受眾比率並產出報表的平台，已正式上線。",
-        "en": "A platform for querying audience ratios and generating reports, now in production."
+        "zh": "從大量收視資料查詢受眾比率並產出報表的平台，已正式上線。",
+        "en": "A platform that queries audience ratios from large volumes of viewing data and generates reports, now in production."
       },
       "highlights": {
         "zh": [
@@ -652,7 +660,10 @@
     {
       "id": "ithome-2023",
       "image": "/img/certs/ithome-2023.webp",
-      "imageAlt": { "zh": "2023 iThome 鐵人賽「鐵人鍊成」獎狀與獎牌", "en": "2023 iThome Ironman Challenge completion certificate and medal" },
+      "imageAlt": {
+        "zh": "2023 iThome 鐵人賽「鐵人鍊成」獎狀與獎牌",
+        "en": "2023 iThome Ironman Challenge completion certificate and medal"
+      },
       "title": {
         "zh": "關於我轉生變成 Go 初學者的這檔事",
         "en": "That Time I Got Reincarnated as a Go Beginner"
@@ -737,7 +748,10 @@
     },
     {
       "id": "anthropic-more",
-      "title": { "zh": "Anthropic Academy 其他技術課程", "en": "More Anthropic Academy technical courses" },
+      "title": {
+        "zh": "Anthropic Academy 其他技術課程",
+        "en": "More Anthropic Academy technical courses"
+      },
       "issuer": "Introduction to MCP · Claude Code 101 · Agent Skills · Subagents · Claude on Google Cloud",
       "date": "2026/05",
       "modules": "5 courses",
