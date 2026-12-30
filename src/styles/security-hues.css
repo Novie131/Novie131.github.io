@@ -18,7 +18,6 @@
   --hue-ai:   #00937a;
 }
 
-.c-notes { --hue: var(--primary); }
 .c-kev   { --hue: var(--hue-kev); }
 .c-tw    { --hue: var(--hue-tw); }
 .c-intl  { --hue: var(--hue-intl); }

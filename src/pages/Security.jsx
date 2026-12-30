@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../context/LangContext'
-import SecurityNotes from '../components/SecurityNotes'
 import SecurityRadar from '../components/SecurityRadar'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
 import { day, daysBetween, kevType, NEWS_SECTIONS, nvd, stamp, today, ZH_SOURCES } from '../utils/security'
 import '../styles/security-hues.css'
 import '../styles/Security.css'
 
-const SECTIONS = ['notes', 'kev', ...NEWS_SECTIONS]
+const SECTIONS = ['kev', ...NEWS_SECTIONS]
 const KEV_CATALOG = 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'
 
 /* 捲到哪一區，錨點列就亮哪一個 */
@@ -167,12 +166,6 @@ export default function Security() {
       </div>
 
       {data && <Toc current={current} />}
-
-      {/* 筆記不靠抓取的資料，讀取失敗時也照常顯示 */}
-      <section className="sec-section c-notes" id="notes">
-        <h2 className="section-title">{t('security.sec.notes')}</h2>
-        <SecurityNotes />
-      </section>
 
       {data && (
         <>

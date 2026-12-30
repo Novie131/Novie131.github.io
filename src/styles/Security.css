@@ -31,7 +31,7 @@
 }
 
 .sec-updated + .sec-updated { margin-top: 0.4rem; }
-.sec-hint { max-width: 26rem; }
+.sec-hint { max-width: 26rem; text-wrap: pretty; }
 
 .sec-pulse {
   position: relative;
@@ -64,13 +64,13 @@
   position: relative;
   width: 100%;
   max-width: 30rem;
-  aspect-ratio: 1;
   margin: 0 auto;
+  padding: 2.4rem 0; /* 上下各留一排給分類標籤 */
 }
 
 .radar-dish {
-  position: absolute;
-  inset: 5%;
+  position: relative;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--border-hi);
   background:
@@ -122,6 +122,10 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* 四個扇形各染上分類色，外圈再描一段同色的弧 */
+.radar-grid .radar-sector { fill: var(--hue); fill-opacity: 0.13; stroke: none; }
+.radar-grid .radar-arc { stroke: var(--hue); stroke-width: 4px; }
+
 .radar-ring-label {
   position: absolute;
   left: 50%;
@@ -136,31 +140,60 @@
   pointer-events: none;
 }
 
+/* 分類標籤：實心色塊放在盤面外的四角，數量往盤面靠 */
 .radar-label {
   position: absolute;
-  max-width: 24%;
-  font-size: 0.74rem;
-  line-height: 1.35;
-  color: var(--text-2);
-  text-wrap: balance;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  pointer-events: none;
 }
+
+.radar-label span {
+  position: relative;
+  display: block;
+  padding: 0.25rem 0.7rem 0.25rem 1.55rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--bg-deep);
+  background: var(--hue);
+  border-radius: 4px;
+}
+
+/* 和盤面上的點同形狀：漏洞是菱形，新聞是圓點 */
+.radar-label span::first-letter { text-transform: uppercase; }
+
+.radar-label span::before {
+  content: '';
+  position: absolute; /* 留在文字流裡會擋掉 ::first-letter */
+  left: 0.65rem;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.radar-label.at-kev span::before { border-radius: 1px; rotate: 45deg; }
 
 .radar-label b {
-  display: block;
-  font-size: 1.5rem;
-  line-height: 1.1;
+  font-size: 2rem;
+  line-height: 1;
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: var(--hue);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.2em;
-  margin-bottom: 0.35rem;
 }
 
-.radar-label.at-kev  { top: 0;    right: 0; text-align: right; }
-.radar-label.at-tw   { bottom: 0; right: 0; text-align: right; }
-.radar-label.at-intl { bottom: 0; left: 0; }
-.radar-label.at-ai   { top: 0;    left: 0; }
+.radar-label.at-kev,
+.radar-label.at-tw   { right: 0; align-items: flex-end; }
+.radar-label.at-intl,
+.radar-label.at-ai   { left: 0; }
+.radar-label.at-kev,
+.radar-label.at-ai   { top: 0; }
+.radar-label.at-tw,
+.radar-label.at-intl { bottom: 0; flex-direction: column-reverse; }
 
 /* 按鈕是 24px 的感應範圍，看得到的點是裡面的 i */
 .radar-blip {
@@ -217,7 +250,59 @@
   from { transform: scale(2.6) rotate(45deg); opacity: 0; }
 }
 
-/* ── 鎖定的那一則 ──────────────────────────────────── */
+/* 點（或滑過）某個點時，在旁邊打開那一則。
+   上半部的點往下開、下半部的往上開，左右夾在盤面內，所以不會超出畫面。 */
+.radar-card {
+  --w: min(17rem, 100%);
+  position: absolute;
+  z-index: 3;
+  left: clamp(0px, calc(var(--x) - var(--w) / 2), calc(100% - var(--w)));
+  width: var(--w);
+  padding: 0.85rem 1rem 0.95rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--hue);
+  border-top-width: 3px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
+}
+
+.radar-card.is-below { top: calc(var(--y) + 20px); }
+.radar-card.is-above { bottom: calc(100% - var(--y) + 20px); }
+.radar-card.is-preview { pointer-events: none; }
+.radar-card .readout-meta { padding-right: 1.75rem; }
+
+.radar-card-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.radar-card-title:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.radar-card-type { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--text-2); }
+.radar-card .sec-more { margin-top: 0.6rem; }
+
+.radar-card-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.radar-card-close:hover { color: var(--text); }
+
+/* ── 自動輪播的頭條 ──────────────────────────────────── */
 .readout {
   position: relative;
   padding: 1.1rem 1.25rem 1rem;
@@ -515,156 +600,9 @@
 .is-late .kev-bar i { background: var(--hue-kev); }
 .kev-dates { display: flex; justify-content: space-between; gap: 0.75rem; }
 
-/* ── 我的資安筆記 ──────────────────────────────────── */
-.note-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-@media (min-width: 860px) {
-  .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .note[open] { grid-column: 1 / -1; }
-}
-
-.note {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-  scroll-margin-top: calc(var(--nav-h) + 4.5rem);
-  transition: border-color 0.2s;
-}
-
-.note:hover, .note[open] { border-color: var(--primary); }
-
-.note summary {
-  display: block;
-  padding: 0 1.25rem 1.25rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-.note summary::-webkit-details-marker { display: none; }
-.note summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
-
-.note-title {
-  position: relative;
-  margin: 1.1rem 0 0.4rem;
-  padding-right: 2rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--text);
-}
-
-/* 加號轉成叉號，表示能打開和收起 */
-.note-title::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0.4em;
-  width: 0.95rem;
-  height: 0.95rem;
-  background:
-    linear-gradient(var(--primary) 0 0) center / 100% 2px no-repeat,
-    linear-gradient(var(--primary) 0 0) center / 2px 100% no-repeat;
-  transition: transform 0.25s ease;
-}
-
-.note[open] .note-title::after { transform: rotate(45deg); }
-
-.note-summary {
-  display: block;
-  margin-bottom: 0.9rem;
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--text-2);
-}
-
-.note-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem 2rem;
-  padding: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-@media (min-width: 860px) {
-  .note-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.note-body h4 { margin: 0 0 0.35rem; font-size: 0.95rem; color: var(--text); }
-.note-body p { margin: 0; font-size: 0.92rem; line-height: 1.8; color: var(--text-2); }
-.note-body .sec-more { margin-top: 0; }
-
-/* 流程圖封面 */
-.flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 8rem;
-  margin: 0 -1.25rem;
-  padding: 1.25rem;
-  border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(var(--border-hi) 1px, transparent 1.5px) 0 0 / 18px 18px,
-    var(--bg);
-}
-
-.flow-node {
-  flex: 0 1 auto;
-  min-width: min-content;
-  word-break: keep-all;
-  padding: 0.5rem 0.6rem;
-  font-size: 0.8rem;
-  line-height: 1.3;
-  text-align: center;
-  color: var(--text);
-  background: var(--bg-deep);
-  border: 1px solid var(--border-hi);
-  border-radius: 5px;
-}
-
-.flow-node.is-gate {
-  border: 2px solid var(--primary);
-  font-weight: 700;
-}
-
-.flow-wire {
-  position: relative;
-  flex: 1 1 1.5rem;
-  min-width: 0.8rem;
-  max-width: 5rem;
-  height: 2px;
-  background: var(--border-hi);
-  container-type: inline-size;
-}
-
-/* 小點依序走過每一段線，看起來像同一個請求一路往右 */
-.flow-wire i {
-  position: absolute;
-  left: 0;
-  top: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary);
-  opacity: 0;
-  animation: flow-run 5s linear infinite;
-  animation-delay: calc(var(--i) * 0.9s);
-}
-
-@keyframes flow-run {
-  0%   { transform: translateX(-4px); opacity: 1; }
-  17%  { transform: translateX(calc(100cqw - 4px)); opacity: 1; }
-  18%, 100% { transform: translateX(calc(100cqw - 4px)); opacity: 0; }
-}
-
 /* ── 動畫開關 ──────────────────────────────────────── */
 .is-still .radar-sweep,
-.is-still .sec-pulse::after,
-.is-still .flow-wire i { animation: none; }
+.is-still .sec-pulse::after { animation: none; }
 .is-still .radar-sweep { opacity: 0; }
 .is-still .radar-blip i { animation: none; opacity: 0.9; }
 .is-still .readout-title,
@@ -674,7 +612,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .sec-toc { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
-    .kev-card, .note, .sec-lead {
+    .kev-card, .sec-lead {
       animation: revealUp linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
@@ -684,10 +622,8 @@
 
 @media (max-width: 639px) {
   .sec-section { margin-bottom: 3rem; }
-  .radar-label { font-size: 0.68rem; }
-  .radar-label b { font-size: 1.2rem; }
-  .flow { padding: 1rem 0.75rem; }
-  .flow-node { padding: 0.45rem 0.35rem; font-size: 0.72rem; }
+  .radar-label span { padding: 0.2rem 0.55rem 0.2rem 1.45rem; font-size: 0.86rem; }
+  .radar-label b { font-size: 1.5rem; }
   .sec-lead { padding: 1.25rem 1.1rem 1.35rem; }
   .sec-lead::after { top: -4.8rem; right: -4.8rem; width: 9.6rem; height: 9.6rem; }
 }
