@@ -15,6 +15,7 @@ const About     = lazy(() => import('./pages/About'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
 const Contact   = lazy(() => import('./pages/Contact'))
 const Resume    = lazy(() => import('./pages/Resume'))
+const Security  = lazy(() => import('./pages/Security'))
 
 /* 本機內容編輯器。import.meta.env.DEV 在 production build 會被替換成 false，
    整個分支連同 dynamic import 一起被 tree-shake 掉 —— 線上不存在 /admin。 */
@@ -34,6 +35,8 @@ const NAV = [
           'community', 'writing', 'courses', 'events']
       .filter(k => resume[k]?.length)
       .map(k => ({ to: `/resume#${k}`, label: `resume.sec.${k}` })) },
+  { to: '/security',  label: 'nav.security',
+    sub: ['kev', 'tw', 'intl', 'ai'].map(k => ({ to: `/security#${k}`, label: `security.sec.${k}` })) },
   { to: '/contact',   label: 'nav.contact' },
 ]
 
@@ -70,6 +73,7 @@ function AnimatedRoutes() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact"   element={<Contact />} />
           <Route path="/resume"    element={<Resume />} />
+          <Route path="/security"  element={<Security />} />
           <Route path="*"          element={<NotFound />} />
         </Routes>
       </Suspense>

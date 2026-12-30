@@ -8,6 +8,7 @@ const ROUTE_META = {
   '/about':     'meta.about',
   '/portfolio': 'meta.portfolio',
   '/resume':    'meta.resume',
+  '/security':  'meta.security',
   '/contact':   'meta.contact',
 }
 

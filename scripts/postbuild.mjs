@@ -22,6 +22,7 @@ const ROUTES = [
   { path: '/about',     key: 'meta.about' },
   { path: '/portfolio', key: 'meta.portfolio' },
   { path: '/resume',    key: 'meta.resume' },
+  { path: '/security',  key: 'meta.security' },
   { path: '/contact',   key: 'meta.contact' },
 ]
 

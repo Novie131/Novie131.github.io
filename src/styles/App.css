@@ -102,6 +102,7 @@ body::before {
   align-items: center;
   gap: 0.55rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .logo-dot {
@@ -132,6 +133,7 @@ body::before {
   padding: 0.45rem 0.9rem;
   border-radius: 6px;
   border: 1px solid transparent;
+  white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -538,14 +540,19 @@ body::before {
 /* ── Tablet：導覽列收緊 ──────────────────────── */
 @media (min-width: 640px) and (max-width: 899px) {
   .navbar { padding: 0 1.25rem; }
-  .nav-links { gap: 0.15rem; }
-  .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
   .content { padding: 2.5rem 1.5rem 3rem; }
 }
 
-/* ── Mobile (<640px) ────────────────────────────── */
-@media (max-width: 639px) {
-  /* Step 1: show hamburger, dropdown nav */
+/* ── Navbar 斷點 ─────────────────────────────────
+   依英文版六個項目的實測寬度訂：完整樣式要 1095px、縮小樣式要 966px。
+   再加導覽項目時要重量，themes.css 的漢堡選單斷點也要一起改。 */
+@media (min-width: 1000px) and (max-width: 1119px) {
+  .navbar { padding: 0 1.25rem; }
+  .nav-links { gap: 0.15rem; }
+  .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 999px) {
   .hamburger { display: flex; }
 
   .nav-links {
@@ -558,9 +565,8 @@ body::before {
     padding: 0.5rem;
     gap: 0.25rem;
     margin: 0;
-    background: var(--nav-bg);
-    backdrop-filter: blur(14px) saturate(180%);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    /* 外層 .navbar 已有 backdrop-filter，這層的模糊不會生效，用不透明底色避免透出內文 */
+    background: var(--bg-deep);
     border-bottom: 1px solid var(--border);
     display: none;
   }
@@ -579,8 +585,10 @@ body::before {
     border-radius: 6px;
     width: 100%;
   }
+}
 
-  /* Step 2: reduce padding */
+/* ── Mobile (<640px) ────────────────────────────── */
+@media (max-width: 639px) {
   .content { padding: 2rem 1rem 3rem; }
   .page-header { margin-bottom: 2.25rem; }
 }

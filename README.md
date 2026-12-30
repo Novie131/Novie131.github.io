@@ -27,6 +27,7 @@ npm run dev      # 本機開發（Vite dev server + HMR）
 npm run build    # 產出 dist/（含每頁 HTML 與 404.html）
 npm run preview  # 預覽 build 結果
 npm run lint     # ESLint，--max-warnings 0
+npm run fetch:security  # 抓資安新聞到 public/data/（本機要看 /security 先跑這個）
 ```
 
 ## 編輯內容
@@ -48,7 +49,16 @@ npm run lint     # ESLint，--max-warnings 0
 
 ## 部署
 
-Push 到 `main` 觸發 `.github/workflows/deploy.yml`：`npm ci` → `npm run build` → 上傳 `dist/` 至 GitHub Pages。
+Push 到 `main` 觸發 `.github/workflows/deploy.yml`：`npm ci` → `npm run fetch:security` → `npm run build` → 上傳 `dist/` 至 GitHub Pages。同一個流程每天台灣時間 08:17、18:17 也會自動跑一次，更新資安專區。
+
+### 資安專區的資料
+
+`scripts/fetch-security.mjs` 在建置前抓 iThome、TWCERT/CC、The Hacker News、Krebs on Security 的 RSS 與 CISA KEV，產生 `public/data/security.json`（不進版控）。要加減來源改檔案開頭的 `FEEDS`，並在 `translations.js` 補 `security.src.<id>`。
+
+- 只收標題、來源、時間、連結，不收摘要與圖片
+- 連結只收 https 且網域符合 `host` 的，標題當純文字渲染
+- 某個來源失敗時沿用線上的上一版，頁面會標明是哪個來源
+- repo 連續 60 天沒有 commit，GitHub 會自動停用排程，要到 Actions 頁面手動啟用
 
 `npm run build` 的第二段 `scripts/postbuild.mjs` 會為每個路由產生實體的 `dist/<route>/index.html`，並注入該頁的 `<title>` / description / og:* / canonical。這件事的重點是 **HTTP 200**：只靠 `404.html` 的話 `/about` 雖然畫面正確，回應碼仍是 404，搜尋引擎不會索引、社群預覽也可能放棄抓取。`404.html` 仍然保留當保險，接住沒被列進 `ROUTES` 的路徑。
 
@@ -92,7 +102,7 @@ assets-src/              # 圖片原檔，只留本機（已 gitignore）；publ
 
 - **頭像** 顯示尺寸 120×120（手機 96），`public/img/avatar.webp` 是 256×256 的 WebP（14 KB）。原檔留在本機的 `assets-src/`（已 gitignore，不進版控），不進 `public/` —— 放在 `public/` 就算沒被引用也會被複製進 `dist/` 一起部署。原檔常帶有 AI 生成來源標記（C2PA）等中繼資料，成品要用 canvas 重新編碼清掉。
 - **字型** 只載入 cyber 主題實際用到的 Space Grotesk 與 JetBrains Mono。若重新啟用主題切換，corporate 需要 Inter、blog 需要 Lora，屆時建議「切到該主題才動態插入 `<link>`」而不是無條件全載。
-- **路由分割** 首頁同步載入，其餘四頁各自是獨立 chunk。
+- **路由分割** 首頁同步載入，其餘各頁都是獨立 chunk。
 - **寶可夢 sprite** 只在 pokemon 主題渲染。先前它們永遠在 DOM 裡但被 CSS 藏起來，瀏覽器仍會去 raw.githubusercontent.com 抓 6 張看不見的 GIF。
 
 ## 主題系統（目前停用）

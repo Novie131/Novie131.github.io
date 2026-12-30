@@ -1,0 +1,127 @@
+/* 沿用履歷頁的清單寫法：不加框、細分隔線，顏色只留給主色。
+   Resume.css 是跟著履歷頁 chunk 載入的，直接進 /security 時不會有，所以錨點列在這裡自己定義。 */
+
+.sec-updated {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.9rem 0 0;
+}
+
+.sec-updated + .sec-updated { margin-top: 0.3rem; }
+
+.sec-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+}
+
+.sec-chip {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sec-chip:hover {
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+
+.sec-section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.sec-section:last-child { margin-bottom: 0; }
+
+.sec-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+
+.sec-note {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin: 0 0 1rem;
+}
+
+.sec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sec-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.sec-row:first-child { border-top: none; padding-top: 0.25rem; }
+
+@media (min-width: 720px) {
+  .sec-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.sec-time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-top: 0.2rem;
+}
+
+.sec-body { min-width: 0; }
+
+.sec-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.55;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.sec-link:hover,
+.sec-link:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+}
+
+.sec-alert { color: var(--primary); font-weight: 600; }
+
+.sec-more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.sec-more:hover { text-decoration: underline; }

@@ -42,3 +42,6 @@ assets-src/
 
 # Claude 產出的檔案（應徵表、面試簡報、講稿等）含個資 —— 只留本機
 Claude outputs/
+
+# 建置時由 scripts/fetch-security.mjs 產生，每次部署重抓，不進版控
+public/data/

@@ -366,12 +366,10 @@
 [data-theme="pokemon"] .hamburger:hover span,
 [data-theme="pokemon"] .hamburger.is-open span { background: #ffd700; }
 
-@media (max-width: 639px) {
+@media (max-width: 999px) {
   [data-theme="pokemon"] .nav-links {
     background: #cc0000;
     border-bottom: 4px solid #1a1a1a;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   /* Override old inline-nav tiny font-size hacks */
