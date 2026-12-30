@@ -18,11 +18,12 @@ export function stamp(value) {
 export const day = date => date.slice(5).replace('-', '/')
 export const nvd = id => `https://nvd.nist.gov/vuln/detail/${id}`
 
-/** 台灣今天的日期（YYYY-MM-DD） */
-export function today() {
-  const p = partsOf(Date.now())
+/** 換成台灣的日期（YYYY-MM-DD） */
+export function dateOf(value) {
+  const p = partsOf(value)
   return `${p.year}-${p.month}-${p.day}`
 }
+export const today = () => dateOf(Date.now())
 export const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
 
 /* CISA 的漏洞名稱都是「廠商 產品 類型 Vulnerability」，從固定用語認出類型；認不出來就顯示原文 */
@@ -44,16 +45,28 @@ const TYPES = [
 ]
 export const kevType = name => TYPES.find(([, re]) => re.test(name))?.[0] ?? null
 
-/** 雷達用：把漏洞和新聞攤平成同一種格式 */
+/** 把漏洞和新聞攤平成同一種格式，雷達和首頁共用 */
 export function flatten(data) {
   const kev = data.kev.items.map(v => ({
     key: v.id, sec: 'kev', src: 'kev', title: v.name, url: nvd(v.id), zh: false,
     ts: Date.parse(`${v.added}T00:00:00Z`), when: day(v.added),
+    /* 認得出類型才有短名稱（廠商＋產品），否則用完整名稱，不然看不出是什麼漏洞 */
+    type: kevType(v.name), short: v.vendor && kevType(v.name) ? `${v.vendor} ${v.product}` : null,
   }))
   const news = NEWS_SECTIONS.flatMap(sec => data.news[sec].map(n => ({
     key: n.u, sec, src: n.s, title: n.t, url: n.u, zh: ZH_SOURCES.includes(n.s), ts: n.ts, when: stamp(n.ts),
   })))
   return [...kev, ...news]
+}
+
+/** 首頁用：漏洞、台灣、AI 各挑最新一則，缺的用國際補上。
+    英文版只挑英文標題，台灣和 AI 的新聞多半是中文，看英文版的人讀不懂。 */
+export function pickTop(data, lang, count = 3) {
+  const pool = flatten(data).filter(item => lang === 'zh' || !item.zh)
+  const order = lang === 'zh' ? ['kev', 'tw', 'ai', 'intl'] : ['kev', 'ai', 'intl', 'tw']
+  const firsts = order.map(sec => pool.find(item => item.sec === sec)).filter(Boolean)
+  const rest = pool.filter(item => item.sec !== 'kev' && !firsts.includes(item)).sort((a, b) => b.ts - a.ts)
+  return [...firsts, ...rest].slice(0, count)
 }
 
 /* ── 雷達上的位置 ─────────────────────────────────── */

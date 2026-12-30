@@ -1,30 +1,8 @@
 /* 資安專區。
-   這一頁是全站唯一用分類色的地方：四個顏色對應雷達的四個扇形，一路沿用到下面各區。
-   顏色跑過色盲辨識檢查（深、淺底各一組）；漏洞另外用菱形，不只靠顏色分辨。
+   四個分類色（security-hues.css）對應雷達的四個扇形，一路沿用到下面各區。
    字一律用文字色，分類色只上在圖形、線條與小點。 */
 
-.security {
-  --sweep: 10s; /* 要和 SecurityRadar.jsx 的 SWEEP 一致 */
-  --hue-kev:  #ec4f5c;
-  --hue-tw:   #cb9200;
-  --hue-intl: #5a8cf5;
-  --hue-ai:   #00b39a;
-}
-
-[data-theme="corporate"] .security,
-[data-theme="blog"] .security,
-[data-theme="pokemon"] .security {
-  --hue-kev:  #c92a3a;
-  --hue-tw:   #b87800;
-  --hue-intl: #2370cd;
-  --hue-ai:   #00937a;
-}
-
-.c-notes { --hue: var(--primary); }
-.c-kev   { --hue: var(--hue-kev); }
-.c-tw    { --hue: var(--hue-tw); }
-.c-intl  { --hue: var(--hue-intl); }
-.c-ai    { --hue: var(--hue-ai); }
+.security { --sweep: 10s; } /* 要和 SecurityRadar.jsx 的 SWEEP 一致 */
 
 /* ── 首屏：左邊說明與鎖定的頭條，右邊雷達 ────────── */
 .sec-hero {

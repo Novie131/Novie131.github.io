@@ -1,0 +1,25 @@
+/* 資安的四個分類色，資安專區和首頁「今日資安」共用。
+   顏色跑過色盲辨識檢查（深、淺底各一組）；漏洞另外用菱形，不只靠顏色分辨。 */
+
+.security,
+.home-sec {
+  --hue-kev:  #ec4f5c;
+  --hue-tw:   #cb9200;
+  --hue-intl: #5a8cf5;
+  --hue-ai:   #00b39a;
+}
+
+[data-theme="corporate"] :is(.security, .home-sec),
+[data-theme="blog"] :is(.security, .home-sec),
+[data-theme="pokemon"] :is(.security, .home-sec) {
+  --hue-kev:  #c92a3a;
+  --hue-tw:   #b87800;
+  --hue-intl: #2370cd;
+  --hue-ai:   #00937a;
+}
+
+.c-notes { --hue: var(--primary); }
+.c-kev   { --hue: var(--hue-kev); }
+.c-tw    { --hue: var(--hue-tw); }
+.c-intl  { --hue: var(--hue-intl); }
+.c-ai    { --hue: var(--hue-ai); }

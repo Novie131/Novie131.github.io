@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { useTheme } from '../context/ThemeContext'
+import HomeSecurity from '../components/HomeSecurity'
 import home from '../content/home.json'
 import resume from '../content/resume.json'
 import projects from '../content/projects.json'
@@ -164,6 +165,9 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* ── 今日資安 ────────────────────────────────── */}
+      <HomeSecurity />
 
       {/* ── Stats Bar ───────────────────────────────── */}
       <div className="stats-bar">

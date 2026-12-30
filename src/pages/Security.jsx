@@ -2,25 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../context/LangContext'
 import SecurityNotes from '../components/SecurityNotes'
 import SecurityRadar from '../components/SecurityRadar'
+import { useSecurityFeed } from '../hooks/useSecurityFeed'
 import { day, daysBetween, kevType, NEWS_SECTIONS, nvd, stamp, today, ZH_SOURCES } from '../utils/security'
+import '../styles/security-hues.css'
 import '../styles/Security.css'
 
 const SECTIONS = ['notes', 'kev', ...NEWS_SECTIONS]
 const KEV_CATALOG = 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'
-
-/* 資料在建置時產生（scripts/fetch-security.mjs），不打包進 JS，才不會每次更新都讓整包快取失效 */
-function useSecurityFeed() {
-  const [state, setState] = useState({ status: 'loading', data: null })
-  useEffect(() => {
-    const ctrl = new AbortController()
-    fetch('/data/security.json', { signal: ctrl.signal, cache: 'no-cache' })
-      .then(res => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then(data => setState({ status: 'ready', data }))
-      .catch(() => { if (!ctrl.signal.aborted) setState({ status: 'error', data: null }) })
-    return () => ctrl.abort()
-  }, [])
-  return state
-}
 
 /* 捲到哪一區，錨點列就亮哪一個 */
 function useCurrentSection(ready) {
