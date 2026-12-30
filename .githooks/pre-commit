@@ -1,0 +1,3 @@
+#!/bin/sh
+# 擋下不該公開的檔案，規則在 scripts/check-public.mjs
+exec node "$(git rev-parse --show-toplevel)/scripts/check-public.mjs" commit

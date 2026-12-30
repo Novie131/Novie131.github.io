@@ -16,6 +16,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
+# 啟用公開前檢查（.githooks/）：這是每個 clone 各自的設定，重新 clone 後要再設一次，所以每次都設
+git config core.hooksPath .githooks
+
 MSG=""
 SKIP_CHECKS=0
 

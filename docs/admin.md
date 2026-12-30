@@ -34,6 +34,17 @@ npm run dev
 
 ---
 
+### 推送被擋下時
+
+這是公開 repo，`git add -A` 會把資料夾裡所有新檔案一起加進去。所以 commit 和 push 前都會跑 `scripts/check-public.mjs`，只放行網站用得到的檔案，其他一律擋下。
+
+- 私人檔案（履歷、應徵表、簡報）：`git restore --staged .`，再把資料夾加進 `.gitignore`
+- 網站真的要用的新檔案：把路徑加進 `scripts/check-public.mjs` 的 `ALLOWED`
+
+**不要用 `--no-verify` 跳過。** 推上去再刪檔案沒有用，歷史裡還在。圖片裡的個資檢查不到，放進 `public/` 前要自己看過。
+
+---
+
 ## 六個分頁
 
 | 分頁 | 對應檔案 | 型態 |
