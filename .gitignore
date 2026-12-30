@@ -39,3 +39,6 @@ docs/resume/
 
 # 圖片原檔只留本機：網站只用 public/ 裡處理過的成品，原檔可能帶有 AI 生成來源標記等中繼資料
 assets-src/
+
+# Claude 產出的檔案（應徵表、面試簡報、講稿等）含個資 —— 只留本機
+Claude outputs/
