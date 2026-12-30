@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../context/LangContext'
 import SecurityRadar from '../components/SecurityRadar'
+import { usePeek } from '../context/PeekContext'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
+import { kevPeek } from '../utils/peekDetails'
 import { day, daysBetween, kevType, NEWS_SECTIONS, nvd, stamp, today, ZH_SOURCES } from '../utils/security'
 import '../styles/security-hues.css'
 import '../styles/Security.css'
@@ -82,6 +84,7 @@ function Deadline({ added, due, now }) {
 
 function KevGrid({ kev }) {
   const { t } = useLang()
+  const peek = usePeek()
   const [now] = useState(today)
   return (
     <>
@@ -90,8 +93,8 @@ function KevGrid({ kev }) {
         {kev.items.map(v => {
           const type = kevType(v.name)
           return (
-            <li key={v.id} className="kev-card">
-              <a className="sec-link kev-name" href={nvd(v.id)} target="_blank" rel="noreferrer" lang="en" title={v.name}>
+            <li key={v.id} className="kev-card" {...peek(kevPeek(v, t))}>
+              <a className="sec-link kev-name" href={nvd(v.id)} target="_blank" rel="noreferrer" lang="en">
                 {/* 沿用舊版資料時沒有廠商欄位，退回完整名稱 */}
                 {v.vendor ? <><b>{v.vendor}</b> {v.product}</> : v.name}
               </a>

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { LangProvider, useLang } from './context/LangContext'
+import { PeekProvider } from './context/PeekContext'
 import usePageMeta from './hooks/usePageMeta'
 import NavControls from './components/NavControls'
 import projects from './content/projects.json'
@@ -153,9 +154,12 @@ function AppInner() {
 
       {menuOpen && <div className="nav-overlay" onClick={closeMenu} aria-hidden="true" />}
 
-      <main className="content">
-        <AnimatedRoutes />
-      </main>
+      {/* 停留詳解小卡只給電腦版檢視 */}
+      <PeekProvider enabled={viewMode === 'desktop'}>
+        <main className="content">
+          <AnimatedRoutes />
+        </main>
+      </PeekProvider>
 
       <footer className="footer">
         <p>

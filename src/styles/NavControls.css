@@ -28,7 +28,7 @@
   padding: 0.45rem 0.8rem;
   background: transparent;
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -70,7 +70,7 @@
   padding: 0;
   background: transparent;
   border: 1px solid var(--border-hi);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   color: var(--text-2);
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
@@ -121,7 +121,7 @@
   gap: 0.58rem;
   padding: 0.48rem 0.5rem;
   border: 1px solid transparent;
-  border-radius: max(0px, calc(var(--radius) - 2px));
+  border-radius: max(0px, calc(var(--radius) - 0.4rem));
   background: transparent;
   color: var(--text-2);
   font-family: var(--font-mono);
@@ -216,7 +216,7 @@
   display: flex;
   height: 36px;
   border: 1px solid var(--border-hi);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -233,6 +233,13 @@
 }
 
 .lang-opt + .lang-opt { border-left: 1px solid var(--border-hi); }
+/* 外框有 overflow: hidden，預設的 focus 外框會被切掉，改畫在按鈕內側並跟著圓角 */
+.lang-opt:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+  border-radius: calc(var(--radius-sm) - 1px);
+}
+
 .lang-opt:hover { color: var(--text); background: var(--surface-2); }
 
 .lang-opt.is-active {

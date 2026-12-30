@@ -216,7 +216,9 @@
 
 .stack-table {
   width: 100%;
-  border-collapse: collapse;
+  /* collapse 模式下圓角不會生效 */
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -245,6 +247,15 @@
   padding: 0.55rem 1rem;
   vertical-align: baseline;
   border-top: 1px solid var(--border);
+}
+
+/* 表頭有底色，角落的儲存格要自己跟著外框圓角 */
+.stack-table thead th:first-child { border-top-left-radius: calc(var(--radius) - 1px); }
+.stack-table thead th:last-child { border-top-right-radius: calc(var(--radius) - 1px); }
+
+/* separate 模式線不會合併，表頭下緣已有線，第一列不再畫 */
+@media (min-width: 641px) {
+  .stack-table tbody:first-of-type tr:first-child > td { border-top: none; }
 }
 
 /* 類別之間用較亮的線隔開，類別內的列用細線 */

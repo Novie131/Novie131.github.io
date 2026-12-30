@@ -46,7 +46,7 @@ const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hel
 const fromCode = n => (n > 0 && n <= 0x10FFFF && !(n >= 0xD800 && n <= 0xDFFF) ? String.fromCodePoint(n) : '')
 
 /** RSS 標題 → 純文字。解碼後可能出現 <script> 字樣，所以輸出只能當文字渲染，不能當 HTML。 */
-export function cleanText(raw) {
+export function cleanText(raw, max = 200) {
   const text = raw
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (m, hex, dec, name) =>
@@ -56,7 +56,15 @@ export function cleanText(raw) {
     .replace(/[\p{Cc}\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-  return text.length > 200 ? `${text.slice(0, 199)}…` : text
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text
+}
+
+/* 長段說明要停在完整單字，不把字切一半 */
+function clipWords(text, max) {
+  if (text.length <= max) return text
+  const head = text.slice(0, max)
+  const space = head.lastIndexOf(' ')
+  return `${head.slice(0, space > 0 ? space : max - 1)}…`
 }
 
 /** 只放行白名單網域的 https 連結，其餘回傳 null */
@@ -120,6 +128,7 @@ export function parseKev(json, now) {
         name: cleanText(String(v.vulnerabilityName ?? `${v.vendorProject} ${v.product}`)),
         vendor: cleanText(String(v.vendorProject ?? '')),
         product: cleanText(String(v.product ?? '')),
+        desc: clipWords(cleanText(String(v.shortDescription ?? ''), Infinity), 240),
         added: v.dateAdded,
         due: isDate(v.dueDate) ? v.dueDate : null,
         ransomware: v.knownRansomwareCampaignUse === 'Known',

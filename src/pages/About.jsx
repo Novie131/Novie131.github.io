@@ -1,40 +1,21 @@
 import { useLang } from '../context/LangContext'
 import RichText from '../components/RichText'
+import { usePeek } from '../context/PeekContext'
 import about from '../content/about.json'
-import projects from '../content/projects.json'
-import resume from '../content/resume.json'
+import { stackPeek, timelinePeek, usedIn } from '../utils/peekDetails'
 import '../styles/About.css'
 
 const { identity, sysInfo, bio, timeline, stack } = about
 
-/**
- * 技術 → 用過它的專案，直接從 projects.json 與 resume.json 的產學經歷推導。
- *
- * 技術棧以前是一組自評百分比，跟作品集互相獨立 —— 於是宣稱了站上找不到證據的
- * 技術，又漏掉了真正用過的（例如 Nelo 的 Go）。改成從作品推導之後，
- * 兩邊不可能對不起來，而且新增專案時這一區會自己更新。
- * 同一個平台拆成多個子專案時（例如企業多代理平台）共用 short 名稱，這裡去重。
- */
-const USED_IN = [
-  ...projects.items.map(p => ({ name: p.title, tech: p.tech })),
-  ...(resume.experience ?? []).map(e => ({ name: e.short, tech: e.tech })),
-].reduce((map, { name, tech }) => {
-  for (const t of tech) {
-    const list = (map[t] ??= [])
-    if (!list.includes(name)) list.push(name)
-  }
-  return map
-}, {})
-
 /* 熱門技術（Python、Docker）會列出六、七個專案，整列變成一大段灰字。
-   只顯示前三個，其餘收成 +N，完整清單放在 title 讓滑鼠停留時看得到。 */
+   只顯示前三個，其餘收成 +N；完整清單在電腦版的停留小卡裡。 */
 const USED_IN_MAX = 3
 
 function UsedIn({ list, none }) {
   if (!list) return <span className="stack-where"><em className="stack-none">{none}</em></span>
   const extra = list.length - USED_IN_MAX
   return (
-    <span className="stack-where" title={extra > 0 ? list.join(' · ') : undefined}>
+    <span className="stack-where">
       {list.slice(0, USED_IN_MAX).join(' · ')}
       {extra > 0 && <span className="stack-more"> +{extra}</span>}
     </span>
@@ -43,6 +24,7 @@ function UsedIn({ list, none }) {
 
 export default function About() {
   const { lang, t } = useLang()
+  const peek = usePeek()
   return (
     <div className="page about">
       <header className="page-header">
@@ -86,7 +68,7 @@ export default function About() {
             </h2>
             <div className="timeline">
               {timeline.map((item, i) => (
-                <div key={item.id} className="tl-item">
+                <div key={item.id} className="tl-item" {...peek(timelinePeek(item, lang, t))}>
                   <div className="tl-left">
                     <span className="tl-year">{item.year}</span>
                     <span className="tl-type">{item.type}</span>
@@ -123,14 +105,15 @@ export default function About() {
               {stack.map(group => (
                 <tbody key={group.id} className="stack-group">
                   {group.tech.map((tech, i) => (
-                    <tr key={tech}>
+                    <tr key={tech} {...peek(stackPeek(tech, lang, t))}>
                       {i === 0 && (
-                        <th scope="rowgroup" rowSpan={group.tech.length} className="stack-group-title">
+                        /* 類別欄跨整組，但在 DOM 裡屬於第一列，不能跳出第一個技術的小卡 */
+                        <th scope="rowgroup" rowSpan={group.tech.length} className="stack-group-title" data-peek="off">
                           {group.label[lang]}
                         </th>
                       )}
                       <td className="stack-tech">{tech}</td>
-                      <td><UsedIn list={USED_IN[tech]} none={t('stack.none')} /></td>
+                      <td><UsedIn list={usedIn(tech)} none={t('stack.none')} /></td>
                     </tr>
                   ))}
                 </tbody>

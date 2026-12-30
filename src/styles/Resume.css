@@ -264,7 +264,7 @@
   width: 56px;
   height: 56px;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .cert-body { flex: 1; }
 
@@ -360,7 +360,7 @@
   align-items: center;
   padding: 0.4rem 0.85rem;
   border: 1px solid var(--primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--primary-dim);
   transition: background 0.2s, color 0.2s;
 }

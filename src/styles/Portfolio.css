@@ -38,5 +38,5 @@
   color: var(--primary);
   background: rgba(255, 201, 60, 0.08);
   border: 1px solid rgba(255, 201, 60, 0.35);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }

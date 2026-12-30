@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { useTheme } from '../context/ThemeContext'
 import HomeSecurity from '../components/HomeSecurity'
+import { usePeek } from '../context/PeekContext'
+import { certPeek, highlightPeek, projectPeek, statPeek } from '../utils/peekDetails'
 import home from '../content/home.json'
 import resume from '../content/resume.json'
 import projects from '../content/projects.json'
@@ -25,6 +27,7 @@ const BW_SPRITE = id =>
 export default function Home() {
   const { lang, t } = useLang()
   const { theme } = useTheme()
+  const peek = usePeek()
   /* 寶可夢區塊只在 pokemon 主題渲染 —— 過去它永遠在 DOM 裡但被 CSS 藏起來，
      瀏覽器仍會去 raw.githubusercontent.com 抓 6 張看不見的 GIF。 */
   const showPokemon = theme === 'pokemon'
@@ -109,7 +112,7 @@ export default function Home() {
         <h2 className="home-block-label">{t('home.proof')}</h2>
         <div className="proof-grid">
           {highlights.map(h => (
-            <Link key={h.label} to={h.href} className="proof-card">
+            <Link key={h.label} to={h.href} className="proof-card" {...peek(highlightPeek(h.label, lang, t))}>
               <span className="proof-label">{h.label}</span>
               <span className="proof-text">{h.text[lang]}</span>
             </Link>
@@ -126,7 +129,7 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     className="proof-badge"
-                    title={c.title}
+                    {...peek(certPeek(c, t))}
                   >
                     <img src={c.badge} alt={c.title} width="56" height="56" loading="lazy" decoding="async" />
                     <span>{c.issuer}</span>
@@ -152,7 +155,7 @@ export default function Home() {
                 ? { href: p.repoLink, target: '_blank', rel: 'noreferrer' }
                 : { to: '/portfolio' }
               return (
-                <Card key={p.id} className="feat-card" {...linkProps}>
+                <Card key={p.id} className="feat-card" {...linkProps} {...peek(projectPeek(p, lang, t))}>
                   <span className="feat-category">{p.category}</span>
                   <h3 className="feat-title">{p.title}</h3>
                   <p className="feat-desc">{p.description[lang]}</p>
@@ -172,7 +175,7 @@ export default function Home() {
       {/* ── Stats Bar ───────────────────────────────── */}
       <div className="stats-bar">
         {stats.map(s => (
-          <div key={s.labelKey} className="stat-item">
+          <div key={s.labelKey} className="stat-item" {...peek(statPeek(s, lang, t))}>
             <span className="stat-value">{s.value}</span>
             <span className="stat-label">{t(s.labelKey)}</span>
           </div>

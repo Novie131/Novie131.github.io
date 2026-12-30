@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
+import { usePeek } from '../context/PeekContext'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
+import { kevPeek } from '../utils/peekDetails'
 import { dateOf, daysBetween, pickTop, today } from '../utils/security'
 import '../styles/security-hues.css'
 
@@ -12,6 +14,7 @@ export default function HomeSecurity() {
   const { lang, t } = useLang()
   const { status, data } = useSecurityFeed()
   const [now] = useState(today)
+  const peek = usePeek()
 
   /* 先佔好高度，資料到的時候下面的內容才不會跳 */
   if (status === 'loading') return <div className="home-sec home-sec-wait" aria-hidden="true" />
@@ -30,7 +33,12 @@ export default function HomeSecurity() {
       </div>
       <ul className="home-sec-list">
         {items.map(item => (
-          <li key={item.key} className={`home-sec-row c-${item.sec}`}>
+          <li
+            key={item.key}
+            className={`home-sec-row c-${item.sec}`}
+            /* 新聞因版權不收摘要，只有漏洞有更多內容可看 */
+            {...peek(item.sec === 'kev' ? kevPeek(data.kev.items.find(v => v.id === item.key), t) : null)}
+          >
             <span className="home-sec-cat"><span>{t(`security.sec.${item.sec}`)}</span></span>
             <a className="home-sec-link" href={item.url} target="_blank" rel="noreferrer">
               <span lang={item.zh ? 'zh-TW' : 'en'}>{item.short ?? item.title}</span>

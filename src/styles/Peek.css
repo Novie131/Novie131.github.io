@@ -1,0 +1,143 @@
+/* 停留詳解小卡與進度圈（位置由 PeekContext 直接寫進 style） */
+
+/* z-index：高於導覽列（100）與檢視切換鈕（200）；燈箱是 <dialog> top layer，一定在上面 */
+.peek-card,
+.peek-ring {
+  position: fixed;
+  z-index: 210;
+}
+
+.peek-ring {
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+.peek-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.peek-ring-track {
+  stroke: var(--border-hi);
+}
+
+/* 弧線從 12 點鐘方向開始長 */
+.peek-ring-arc {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: peekFill var(--peek-ring-time) linear forwards;
+}
+
+@keyframes peekFill {
+  to { stroke-dashoffset: 0; }
+}
+
+.peek-card {
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 360px;
+  max-height: min(80vh, 570px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hi) transparent;
+  overscroll-behavior: contain;
+  padding: 1rem 1.1rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.peek-card p,
+.peek-card ul {
+  margin: 0;
+}
+
+.peek-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.peek-card .peek-meta {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.peek-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-hi);
+}
+
+.peek-card .peek-label {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.peek-text,
+.peek-bullets {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.peek-card .peek-bullets {
+  padding-left: 1.1rem;
+}
+
+.peek-bullets li + li {
+  margin-top: 0.2rem;
+}
+
+.peek-card .peek-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.peek-tags li {
+  padding: 0.1rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-2);
+  background: var(--primary-dim);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-xs);
+}
+
+.peek-card .peek-hint {
+  margin-top: 0.75rem;
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .peek-card {
+    animation: peekIn 0.16s ease-out;
+  }
+}
+
+@keyframes peekIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+}
