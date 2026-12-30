@@ -2,6 +2,7 @@
    resume.experience 的 org 是公司名，任何小卡都不可以用。 */
 import projects from '../content/projects.json'
 import resume from '../content/resume.json'
+import { termsIn } from './glossary'
 import { day, kevType } from './security'
 
 const MAX_ITEMS = 5
@@ -118,6 +119,18 @@ export function kevPeek(v, t) {
     meta: [v.id, `${t('security.kev.added')} ${day(v.added)}`].join(' · '),
     sections,
     hint: t('peek.hint.nvd'),
+  }
+}
+
+/* 新聞因版權不收摘要，只解釋標題裡的名詞；沒有認得的名詞就不出小卡 */
+export function newsPeek(title, lang, t) {
+  const terms = termsIn(title, lang, t)
+  if (!terms.length) return null
+  return {
+    title: t('peek.terms'),
+    meta: t('peek.terms.note'),
+    sections: terms.map(({ name, text }) => ({ label: name, text })),
+    hint: t('peek.hint.news'),
   }
 }
 

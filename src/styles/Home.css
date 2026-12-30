@@ -289,6 +289,7 @@
 }
 
 .proof-card {
+  --accent-y: 1.35rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -301,18 +302,6 @@
   text-decoration: none;
   overflow: hidden;
   transition: border-color 0.2s, transform 0.2s;
-}
-
-/* 左側暖黃短線，和子標題的 ::before 同一套語言 */
-.proof-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.25rem;
-  bottom: 1.25rem;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: var(--primary);
 }
 
 a.proof-card:hover {

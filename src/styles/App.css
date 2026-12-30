@@ -34,6 +34,7 @@
 
   /* 圓角三級：卡片與大區塊／按鈕、導覽、子選單、圖片／標籤與小色塊 */
   --radius: 14px;
+  --accent-w: 3px;        /* 強調線一律這個粗細；框線與分隔線一律 1px */
   --radius-sm: 10px;
   --radius-xs: 6px;
   --nav-h: 64px;
@@ -281,10 +282,27 @@ body::before {
 .section-title::before {
   content: '';
   flex-shrink: 0;
-  width: 4px;
+  width: var(--accent-w);
   height: 1.1em;
   border-radius: 2px;
   background: var(--primary);
+}
+
+/* ── Shared: 強調線 ────────────────────────────────── */
+/* 卡片左側的短線：兩端圓頭、離邊框一段距離，滑過時邊框變色才不會黏成一塊。
+   上下要留多少由各卡片用 --accent-y 指定，顏色沒指定分類色就用主色。 */
+.proof-card::before,
+.readout::before,
+.radar-card::before,
+.sec-row::before {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  top: var(--accent-y);
+  bottom: var(--accent-y);
+  width: var(--accent-w);
+  border-radius: 2px;
+  background: var(--hue, var(--primary));
 }
 
 @media (max-width: 640px) {

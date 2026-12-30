@@ -254,14 +254,14 @@
    上半部的點往下開、下半部的往上開，左右夾在盤面內，所以不會超出畫面。 */
 .radar-card {
   --w: min(17rem, 100%);
+  --accent-y: 1rem;
   position: absolute;
   z-index: 3;
   left: clamp(0px, calc(var(--x) - var(--w) / 2), calc(100% - var(--w)));
   width: var(--w);
-  padding: 0.85rem 1rem 0.95rem;
+  padding: 0.85rem 1rem 0.95rem 1.6rem;
   background: var(--bg-deep);
   border: 1px solid var(--hue);
-  border-top-width: 3px;
   border-radius: var(--radius);
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
 }
@@ -306,11 +306,11 @@
 
 /* ── 自動輪播的頭條 ──────────────────────────────────── */
 .readout {
+  --accent-y: 1.2rem;
   position: relative;
-  padding: 1.1rem 1.25rem 1rem;
+  padding: 1.1rem 1.25rem 1rem 1.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--hue);
   border-radius: var(--radius);
   transition: border-color 0.3s;
 }
@@ -483,6 +483,7 @@
 }
 
 .sec-row {
+  --accent-y: 0.95rem;
   position: relative;
   padding: 0.95rem 0 0.95rem 1rem;
   border-top: 1px solid var(--border);
@@ -490,14 +491,7 @@
 
 /* 滑過時左側亮起該區的顏色 */
 .sec-row::before {
-  content: '';
-  position: absolute;
   left: 0;
-  top: 0.95rem;
-  bottom: 0.95rem;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: var(--hue);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.25s ease;
@@ -508,7 +502,8 @@
 
 /* 頭條：角落的同心圓呼應雷達 */
 .sec-lead {
-  padding: 1.75rem 1.5rem 1.9rem;
+  --accent-y: 1.8rem;
+  padding: 1.75rem 1.5rem 1.9rem 1.6rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -527,7 +522,7 @@
   pointer-events: none;
 }
 
-.sec-lead::before { top: 0; bottom: 0; transform: none; }
+.sec-lead::before { left: 0.7rem; transform: none; }
 .sec-lead + .sec-row { border-top: none; }
 
 .sec-lead .sec-link {
@@ -632,6 +627,6 @@
   .sec-section { margin-bottom: 3rem; }
   .radar-label span { padding: 0.2rem 0.55rem 0.2rem 1.45rem; font-size: 0.86rem; }
   .radar-label b { font-size: 1.5rem; }
-  .sec-lead { padding: 1.25rem 1.1rem 1.35rem; }
+  .sec-lead { --accent-y: 1.3rem; padding: 1.25rem 1.1rem 1.35rem 1.6rem; }
   .sec-lead::after { top: -4.8rem; right: -4.8rem; width: 9.6rem; height: 9.6rem; }
 }

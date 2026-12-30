@@ -3,7 +3,7 @@ import { useLang } from '../context/LangContext'
 import SecurityRadar from '../components/SecurityRadar'
 import { usePeek } from '../context/PeekContext'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
-import { kevPeek } from '../utils/peekDetails'
+import { kevPeek, newsPeek } from '../utils/peekDetails'
 import { day, daysBetween, kevType, NEWS_SECTIONS, nvd, stamp, today, ZH_SOURCES } from '../utils/security'
 import '../styles/security-hues.css'
 import '../styles/Security.css'
@@ -115,11 +115,12 @@ function KevGrid({ kev }) {
 
 /* 每區最新的一則放大當頭條，其餘排成兩欄 */
 function NewsList({ items }) {
-  const { t } = useLang()
+  const { lang, t } = useLang()
+  const peek = usePeek()
   return (
     <ul className="sec-list">
       {items.map((item, i) => (
-        <li key={item.u} className={i === 0 ? 'sec-row sec-lead' : 'sec-row'}>
+        <li key={item.u} className={i === 0 ? 'sec-row sec-lead' : 'sec-row'} {...peek(newsPeek(item.t, lang, t))}>
           <p className="sec-meta">
             <span className="sec-src">{t(`security.src.${item.s}`)}</span>
             <time dateTime={new Date(item.ts).toISOString()}>{stamp(item.ts)}</time>

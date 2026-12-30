@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../context/LangContext'
 import { usePeek } from '../context/PeekContext'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
-import { kevPeek } from '../utils/peekDetails'
+import { kevPeek, newsPeek } from '../utils/peekDetails'
 import { dateOf, daysBetween, pickTop, today } from '../utils/security'
 import '../styles/security-hues.css'
 
@@ -36,8 +36,9 @@ export default function HomeSecurity() {
           <li
             key={item.key}
             className={`home-sec-row c-${item.sec}`}
-            /* 新聞因版權不收摘要，只有漏洞有更多內容可看 */
-            {...peek(item.sec === 'kev' ? kevPeek(data.kev.items.find(v => v.id === item.key), t) : null)}
+            {...peek(item.sec === 'kev'
+              ? kevPeek(data.kev.items.find(v => v.id === item.key), t)
+              : newsPeek(item.title, lang, t))}
           >
             <span className="home-sec-cat"><span>{t(`security.sec.${item.sec}`)}</span></span>
             <a className="home-sec-link" href={item.url} target="_blank" rel="noreferrer">
