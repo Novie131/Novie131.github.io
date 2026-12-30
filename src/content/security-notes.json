@@ -1,0 +1,171 @@
+{
+  "items": [
+    {
+      "id": "mcp-gateway",
+      "title": {
+        "zh": "AI Agent 呼叫工具時，由誰確認身分",
+        "en": "Who checks identity when an AI agent calls a tool"
+      },
+      "summary": {
+        "zh": "每個 Agent 各自管權限，工具一多就管不住。把檢查集中到一個入口，新工具只要接一次。",
+        "en": "When every agent manages its own permissions, things slip as tools multiply. One checkpoint means a new tool is connected once."
+      },
+      "flow": [
+        { "label": { "zh": "Agent", "en": "Agent" } },
+        { "label": { "zh": "MCP 閘道", "en": "MCP gateway" }, "gate": true },
+        { "label": { "zh": "角色權限", "en": "Role check" }, "gate": true },
+        { "label": { "zh": "工具", "en": "Tool" } }
+      ],
+      "blocks": [
+        {
+          "h": { "zh": "遇到的問題", "en": "The problem" },
+          "p": {
+            "zh": "我在一個企業 Agentic RAG 的產學專案負責身分驗證。原本每個 Agent 各自處理權限，平台對外呼叫 MCP 工具的路徑也沒有身分驗證。",
+            "en": "I led authentication for an enterprise Agentic RAG project. Each agent handled permissions on its own, and outbound MCP tool calls had no authentication at all."
+          }
+        },
+        {
+          "h": { "zh": "怎麼做", "en": "What I did" },
+          "p": {
+            "zh": "以企業身分驗證服務做 OAuth 2.0 驗證，再用 API 閘道建一個 MCP 入口，每一次請求都驗證。哪個角色能用哪些工具，集中在同一份對應設定裡。",
+            "en": "OAuth 2.0 through an enterprise identity service, plus an MCP gateway built on an API gateway that verifies every request. Which role may use which tool lives in one mapping."
+          }
+        },
+        {
+          "h": { "zh": "學到的事", "en": "What I learned" },
+          "p": {
+            "zh": "Token 能傳到哪裡也要限制。驗證和工具執行分開，某個工具出問題時，才不容易連憑證一起外流。",
+            "en": "Limit where a token can travel, too. With authentication kept apart from tool execution, one broken tool is less likely to leak credentials."
+          }
+        }
+      ],
+      "tags": ["MCP", "OAuth 2.0", "API gateway"]
+    },
+    {
+      "id": "guardrails",
+      "title": {
+        "zh": "擋提示詞注入，進來和出去都要查",
+        "en": "Stopping prompt injection means checking both directions"
+      },
+      "summary": {
+        "zh": "閘道管得了「誰能用哪個工具」，管不到對話內容。輸入和輸出各放一道檢查，補上這一塊。",
+        "en": "A gateway decides who may use which tool, but not what gets said. A check on the input and another on the output cover that gap."
+      },
+      "flow": [
+        { "label": { "zh": "使用者", "en": "User" } },
+        { "label": { "zh": "輸入檢查", "en": "Input check" }, "gate": true },
+        { "label": { "zh": "模型", "en": "Model" } },
+        { "label": { "zh": "輸出檢查", "en": "Output check" }, "gate": true },
+        { "label": { "zh": "回覆", "en": "Reply" } }
+      ],
+      "blocks": [
+        {
+          "h": { "zh": "遇到的問題", "en": "The problem" },
+          "p": {
+            "zh": "提示詞注入（prompt injection）是在輸入裡夾帶指令，例如要求模型忽略規則、說出內部設定。送出請求的人身分可能完全合法，所以身分驗證擋不下來。",
+            "en": "Prompt injection hides instructions in the input, such as telling the model to ignore its rules or reveal its configuration. The sender may be a perfectly valid user, so authentication cannot stop it."
+          }
+        },
+        {
+          "h": { "zh": "怎麼做", "en": "What I did" },
+          "p": {
+            "zh": "輸入端攔截提示詞注入和高風險請求；輸出端自動遮罩個資，並替內容分類。多層護欄共用同一套防護模組。",
+            "en": "The input side blocks injection attempts and high-risk requests. The output side masks personal data and classifies content. All layers share one module."
+          }
+        },
+        {
+          "h": { "zh": "學到的事", "en": "What I learned" },
+          "p": {
+            "zh": "內容檢查一定會有漏網之魚，不能只靠它。我的碩士論文接著處理這件事：權限跟著任務走，由平台強制執行，不靠模型自己判斷。",
+            "en": "Content checks will always miss something, so they cannot be the only defence. My thesis picks up from there: permissions follow the task and are enforced by the platform, not left to the model's judgment."
+          }
+        }
+      ],
+      "tags": ["AI Guardrails", "Prompt injection", "RAG"]
+    },
+    {
+      "id": "mini-soc",
+      "title": {
+        "zh": "從一行日誌到自動封鎖 IP",
+        "en": "From one log line to an automatic IP block"
+      },
+      "summary": {
+        "zh": "替研究室網路做的輕量資安監控中心（SOC）：集中日誌、比對威脅情資、推送告警、在網路邊界封鎖。",
+        "en": "A lightweight SOC for the lab network: collect logs, match threat intel, send alerts, block at the edge."
+      },
+      "flow": [
+        { "label": { "zh": "網路設備", "en": "Devices" } },
+        { "label": { "zh": "集中日誌", "en": "Log store" } },
+        { "label": { "zh": "情資比對", "en": "Intel match" }, "gate": true },
+        { "label": { "zh": "告警", "en": "Alert" } },
+        { "label": { "zh": "封鎖", "en": "Block" } }
+      ],
+      "blocks": [
+        {
+          "h": { "zh": "遇到的問題", "en": "The problem" },
+          "p": {
+            "zh": "路由器、交換器和主機各記各的日誌。沒有集中起來，就很難看出不同設備上的紀錄其實是同一件事。",
+            "en": "Routers, switches and hosts each keep their own logs. Until they are in one place, it is hard to see that entries on different devices belong to the same event."
+          }
+        },
+        {
+          "h": { "zh": "怎麼做", "en": "What I did" },
+          "p": {
+            "zh": "用 Graylog 和 OpenSearch 集中日誌與流量，再比對威脅情資。比對到就推送告警到 Discord 和 LINE，並用 nftables 在網路邊界封鎖惡意 IP。整套由我獨立開發，以 Docker 部署。",
+            "en": "Graylog and OpenSearch collect logs and traffic, which are matched against threat intel. A match sends an alert to Discord and LINE, and nftables blocks the malicious IP at the network edge. I built it solo and deployed it with Docker."
+          }
+        },
+        {
+          "h": { "zh": "學到的事", "en": "What I learned" },
+          "p": {
+            "zh": "自動封鎖反應快，代價是可能封錯。所以動作要伴隨告警，人才知道系統做了什麼。",
+            "en": "Automatic blocking is fast, but it can block the wrong address. Every action needs an alert beside it so a person knows what the system did."
+          }
+        }
+      ],
+      "tags": ["Graylog", "OpenSearch", "nftables"]
+    },
+    {
+      "id": "untrusted-feed",
+      "title": {
+        "zh": "這一頁的新聞，程式一則都不信任",
+        "en": "This page does not trust a single headline it shows"
+      },
+      "summary": {
+        "zh": "新聞的標題和連結都是別人寫的，顯示之前先當成不可信的輸入處理。",
+        "en": "Headlines and links are written by someone else, so they are treated as untrusted input before anything is shown."
+      },
+      "flow": [
+        { "label": { "zh": "新聞來源", "en": "Feeds" } },
+        { "label": { "zh": "清理標題", "en": "Clean titles" }, "gate": true },
+        { "label": { "zh": "檢查連結", "en": "Check links" }, "gate": true },
+        { "label": { "zh": "這個網頁", "en": "This page" } }
+      ],
+      "blocks": [
+        {
+          "h": { "zh": "遇到的問題", "en": "The problem" },
+          "p": {
+            "zh": "這一頁每天自動抓新聞和 CISA 的漏洞清單。只要其中一個來源被入侵，惡意的標題或連結就可能出現在我的網站上。",
+            "en": "This page pulls news and the CISA catalog automatically every day. If any one source is compromised, a malicious headline or link could end up on my site."
+          }
+        },
+        {
+          "h": { "zh": "怎麼做", "en": "What I did" },
+          "p": {
+            "zh": "連結只收 https，而且網域必須在白名單內。標題一律當純文字顯示，並移除能竄改文字顯示順序的隱形控制碼。抓取在網站建置時完成，訪客打開頁面時不會連到新聞來源。",
+            "en": "Links must be https and on an allowlisted domain. Titles are only ever rendered as plain text, with the invisible control characters that can reorder text removed. Fetching happens at build time, so opening the page never contacts the news sites."
+          }
+        },
+        {
+          "h": { "zh": "學到的事", "en": "What I learned" },
+          "p": {
+            "zh": "來源一定會有抓不到的時候。這時沿用上一版，並在頁面寫明哪個來源沒更新，讓讀的人知道資料是舊的。",
+            "en": "Sources will fail sometimes. The page then keeps the previous version and says which source is out of date, so readers know."
+          }
+        }
+      ],
+      "tags": ["RSS", "GitHub Actions", "Allowlist"],
+      "link": "https://github.com/Novie131/Novie131.github.io/blob/main/scripts/fetch-security.mjs"
+    }
+  ]
+}

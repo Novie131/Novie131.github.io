@@ -118,6 +118,8 @@ export function parseKev(json, now) {
       .map(v => ({
         id: v.cveID,
         name: cleanText(String(v.vulnerabilityName ?? `${v.vendorProject} ${v.product}`)),
+        vendor: cleanText(String(v.vendorProject ?? '')),
+        product: cleanText(String(v.product ?? '')),
         added: v.dateAdded,
         due: isDate(v.dueDate) ? v.dueDate : null,
         ransomware: v.knownRansomwareCampaignUse === 'Known',

@@ -36,7 +36,7 @@ const NAV = [
       .filter(k => resume[k]?.length)
       .map(k => ({ to: `/resume#${k}`, label: `resume.sec.${k}` })) },
   { to: '/security',  label: 'nav.security',
-    sub: ['kev', 'tw', 'intl', 'ai'].map(k => ({ to: `/security#${k}`, label: `security.sec.${k}` })) },
+    sub: ['notes', 'kev', 'tw', 'intl', 'ai'].map(k => ({ to: `/security#${k}`, label: `security.sec.${k}` })) },
   { to: '/contact',   label: 'nav.contact' },
 ]
 
